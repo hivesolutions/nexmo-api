@@ -74,6 +74,21 @@ class SmsTest(unittest.TestCase):
         self.assertEqual(kwargs["data_j"]["from"], "351220167355")
         self.assertEqual(kwargs["data_j"]["to"], "351912345678")
 
+    def test_build_sms(self):
+        result = self.api.build_sms("Brand", 351912345678, "Hello World")
+
+        self.assertEqual(
+            result,
+            {
+                "channel": "sms",
+                "message_type": "text",
+                "from": "Brand",
+                "to": "351912345678",
+                "text": "Hello World",
+            },
+        )
+        self.assertEqual(self.requests, [])
+
     def _request(self, method, url, **kwargs):
         self.requests.append((method, url, kwargs))
         return dict(message_uuid="uuid")
