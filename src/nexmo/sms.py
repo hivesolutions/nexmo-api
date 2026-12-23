@@ -32,7 +32,37 @@ __license__ = "Apache License, Version 2.0"
 class SmsAPI(object):
 
     def send_sms(self, sender, receiver, text):
-        url = self.base_url + "sms/json"
-        kwargs = {"from": sender, "to": receiver}
-        contents = self.post(url, text=text, **kwargs)
+        """
+        Sends an SMS through the Messages API of Vonage (Nexmo), raising
+        an error in case it's refused (eg: wrong credentials).
+
+        An SMS that is accepted may still not be delivered, which is only
+        known through the status that Vonage sends to the webhook.
+
+        :type sender: String
+        :param sender: The phone number or the name (eg: the one of the
+        brand) that is shown as the sender of the message.
+        :type receiver: String
+        :param receiver: The phone number that receives the message, its
+        digits including the dial prefix (eg: `351912345678`).
+        :type text: String
+        :param text: The text of the message.
+        :rtype: Dictionary
+        :return: The identifier of the message (`message_uuid`).
+        """
+
+        # sends the numbers always as strings, the type expected by the API,
+        # as they may be provided as integers (eg: by a configuration)
+        url = self.messages_url + "messages"
+        contents = self.post(
+            url,
+            data_j={
+                "channel": "sms",
+                "message_type": "text",
+                "from": "%s" % sender,
+                "to": "%s" % receiver,
+                "text": text,
+            },
+            basic=True,
+        )
         return contents
