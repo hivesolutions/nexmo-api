@@ -51,14 +51,16 @@ class SmsAPI(object):
         :return: The identifier of the message (`message_uuid`).
         """
 
+        # sends the numbers always as strings, the type expected by the API,
+        # as they may be provided as integers (eg: by a configuration)
         url = self.messages_url + "messages"
         contents = self.post(
             url,
             data_j={
                 "channel": "sms",
                 "message_type": "text",
-                "from": sender,
-                "to": receiver,
+                "from": "%s" % sender,
+                "to": "%s" % receiver,
                 "text": text,
             },
             basic=True,

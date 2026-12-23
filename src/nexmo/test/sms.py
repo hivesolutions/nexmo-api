@@ -67,6 +67,13 @@ class SmsTest(unittest.TestCase):
         )
         self.assertEqual(len(kwargs["params"]), 0)
 
+        # the numbers provided as integers are sent as strings
+        self.api.send_sms(351220167355, 351912345678, "Hello World")
+
+        _method, _url, kwargs = self.requests[1]
+        self.assertEqual(kwargs["data_j"]["from"], "351220167355")
+        self.assertEqual(kwargs["data_j"]["to"], "351912345678")
+
     def _request(self, method, url, **kwargs):
         self.requests.append((method, url, kwargs))
         return dict(message_uuid="uuid")
