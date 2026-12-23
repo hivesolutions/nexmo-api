@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+*
+
+### Changed
+
+*
+
+### Fixed
+
+*
+
+## [0.2.0] - 2026-12-23
+
+### Added
+
 * Sending of WhatsApp messages, from the templates approved by Meta or as a free answer to the customer, with an optional SMS for the customers that have no WhatsApp - [#2](https://github.com/hivesolutions/nexmo-api/pull/2)
 
 ### Changed
@@ -17,7 +31,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Python 3.15 in the continuous integration pipeline
 * Releases built on Python 3.15
 * Line endings of the files normalized to LF
-
-### Fixed
-
-*
