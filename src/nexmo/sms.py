@@ -51,18 +51,30 @@ class SmsAPI(object):
         :return: The identifier of the message (`message_uuid`).
         """
 
-        # sends the numbers always as strings, the type expected by the API,
+        return self.send_message(self.build_sms(sender, receiver, text))
+
+    def build_sms(self, sender, receiver, text):
+        """
+        Builds the message of an SMS without sending it, to be used as the
+        failover of another one (eg: a WhatsApp message).
+
+        :type sender: String
+        :param sender: The phone number or the name that is shown as the
+        sender of the message.
+        :type receiver: String
+        :param receiver: The phone number that receives the message.
+        :type text: String
+        :param text: The text of the message.
+        :rtype: Dictionary
+        :return: The message, as expected by the Messages API.
+        """
+
+        # uses the numbers always as strings, the type expected by the API,
         # as they may be provided as integers (eg: by a configuration)
-        url = self.messages_url + "messages"
-        contents = self.post(
-            url,
-            data_j={
-                "channel": "sms",
-                "message_type": "text",
-                "from": "%s" % sender,
-                "to": "%s" % receiver,
-                "text": text,
-            },
-            basic=True,
-        )
-        return contents
+        return {
+            "channel": "sms",
+            "message_type": "text",
+            "from": "%s" % sender,
+            "to": "%s" % receiver,
+            "text": text,
+        }

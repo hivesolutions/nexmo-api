@@ -34,6 +34,8 @@ import appier
 
 from . import sms
 from . import account
+from . import messages
+from . import whatsapp
 
 BASE_URL = "https://rest.nexmo.com/"
 """ The default base URL to be used when no other
@@ -41,11 +43,17 @@ base URL value is provided to the constructor """
 
 MESSAGES_URL = "https://api.nexmo.com/v1/"
 """ The default base URL of the Messages API, the one
-that sends the messages (eg: SMS), to be used when no
+that sends the messages (SMS and WhatsApp), used when no
 other value is provided to the constructor """
 
 
-class API(appier.API, sms.SmsAPI, account.AccountAPI):
+class API(
+    appier.API,
+    sms.SmsAPI,
+    account.AccountAPI,
+    messages.MessagesAPI,
+    whatsapp.WhatsappAPI,
+):
 
     def __init__(self, *args, **kwargs):
         appier.API.__init__(self, *args, **kwargs)

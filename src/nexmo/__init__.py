@@ -27,8 +27,12 @@ __license__ = "Apache License, Version 2.0"
 
 from . import account
 from . import base
+from . import messages
 from . import sms
+from . import whatsapp
 
 from .account import AccountAPI
-from .base import BASE_URL, API
+from .base import BASE_URL, MESSAGES_URL, API
+from .messages import MessagesAPI
 from .sms import SmsAPI
+from .whatsapp import WhatsappAPI
